@@ -358,38 +358,53 @@ static void
 http_style (void)
 {
     http_send_FS ("<style>\r\n");
-    http_send_FS ("* { padding: 0; margin: 0; FONT-FAMILY: Verdana,Helvetica,sans-serif; FONT-SIZE: 14px}\r\n");
-    http_send_FS ("BODY, HTML {height: 100%}\r\n");
-    http_send_FS ("H1 {FONT-SIZE: 24px}\r\n");
-    http_send_FS ("H2 {FONT-SIZE: 18px}\r\n");
-    http_send_FS ("H3 {FONT-SIZE: 16px}\r\n");
-    http_send_FS ("TH {color: darkblue}\r\n");
+    http_send_FS ("* { box-sizing: border-box; padding: 0; margin: 0; font-family: system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size: 14px}\r\n");
+    http_send_FS ("BODY, HTML {height: 100%; background: #eef1f6; color: #1f2937}\r\n");
+    http_send_FS ("H1 {font-size: 24px; color: #14213d}\r\n");
+    http_send_FS ("H2 {font-size: 18px}\r\n");
+    http_send_FS ("H3 {font-size: 16px}\r\n");
+    http_send_FS ("TH {color: #14213d; text-align: left}\r\n");
     http_send_FS ("A {text-decoration: none}\r\n");
-    http_send_FS ("A:link {background: none; color: #eeee00}\r\n");
-    http_send_FS ("A:visited {background: none; color: #eeee00}\r\n");
-    http_send_FS ("A:hover {background: none; color: #ffffff}\r\n");
-    http_send_FS ("A:active {background: none; color: #ffff00}\r\n");
+    http_send_FS ("A:link, A:visited {background: none; color: #2563eb}\r\n");
+    http_send_FS ("A:hover {color: #1e40af}\r\n");
+    http_send_FS (".bigtable {width: 100%; height: 100%; border-collapse: collapse}\r\n");
+    http_send_FS (".menu {width: 210px; padding: 18px 14px; vertical-align: top; background: #14213d; white-space: nowrap}\r\n");
+    http_send_FS (".menu H1 {color: #fff; font-size: 22px; margin-bottom: 14px}\r\n");
+    http_send_FS (".menu BR {display: none}\r\n");
+    http_send_FS (".menu A:link, .menu A:visited {display: block; padding: 7px 12px; margin: 1px 0; border-radius: 6px; color: #dbe4ff}\r\n");
+    http_send_FS (".menu A:hover {background: #2a3f6b; color: #fff}\r\n");
+    http_send_FS (".content {padding: 22px 26px; vertical-align: top}\r\n");
+    http_send_FS (".content TABLE {border-collapse: collapse}\r\n");
+    http_send_FS (".content TD, .content TH {padding: 6px 10px}\r\n");
+    http_send_FS (".content TR[bgcolor] {background: #fff}\r\n");
+    http_send_FS ("INPUT[type=text], INPUT[type=password], INPUT[type=number], INPUT:not([type]), SELECT\r\n");
+    http_send_FS ("{ padding: 6px 8px; border: 1px solid #b6c0d0; border-radius: 6px; background: #fff; max-width: 100%}\r\n");
     http_send_FS ("SELECT,BUTTON,.button,.custom-file-upload\r\n");
     http_send_FS ("{\r\n");
-    http_send_FS (" background: none;\r\n");
-    http_send_FS (" border: 1px solid;\r\n");
-    http_send_FS (" border-color: #0000ff;\r\n");
-    http_send_FS (" color: #0000ff;\r\n");
-    http_send_FS (" padding: 4px 8px;\r\n");
+    http_send_FS (" background: #2563eb;\r\n");
+    http_send_FS (" border: 1px solid #2563eb;\r\n");
+    http_send_FS (" border-radius: 6px;\r\n");
+    http_send_FS (" color: #fff;\r\n");
+    http_send_FS (" padding: 6px 14px;\r\n");
     http_send_FS (" text-align: center;\r\n");
     http_send_FS (" text-decoration: none;\r\n");
     http_send_FS (" display: inline-block;\r\n");
-    http_send_FS (" font-size: 12px;\r\n");
     http_send_FS (" margin: 4px 2px;\r\n");
     http_send_FS (" cursor: pointer;\r\n");
     http_send_FS ("}\r\n");
-    http_send_FS ("BUTTON:hover\r\n");
-    http_send_FS ("{\r\n");
-    http_send_FS (" background-color: #0000B0;\r\n");
-    http_send_FS (" color: #ffff00;\r\n");
+    http_send_FS ("SELECT {background: #fff; color: #1f2937; border-color: #b6c0d0}\r\n");
+    http_send_FS ("INPUT#ticker {width: 100%}\r\n");
+    http_send_FS ("BUTTON:hover,.button:hover,.custom-file-upload:hover {background: #1e40af; border-color: #1e40af}\r\n");
+    http_send_FS ("input[type=\"file\"] { display: none; }\r\n");
+    http_send_FS ("@keyframes wcspin {to {transform: rotate(360deg)}}\r\n");
+    http_send_FS (".hourglass {display: inline-block; font-size: 24px; animation: wcspin 2s linear infinite}\r\n");
+    http_send_FS ("@media (max-width: 760px) {\r\n");
+    http_send_FS (" .bigtable, .bigtable>tbody, .bigtable>tbody>tr, .bigtable>tbody>tr>td {display: block; width: auto; height: auto}\r\n");
+    http_send_FS (" .menu {padding: 10px 12px; white-space: normal}\r\n");
+    http_send_FS (" .menu H1 {display: block; font-size: 20px; margin-bottom: 6px}\r\n");
+    http_send_FS (" .menu A:link, .menu A:visited {display: inline-block; margin: 2px 2px; padding: 6px 10px; background: #243b6b}\r\n");
+    http_send_FS (" .content {padding: 14px 12px; overflow-x: auto}\r\n");
     http_send_FS ("}\r\n");
-    http_send_FS ("input[type=\"file\"] { display: none; }");
-    http_send_FS (".bigtable {height: 100%}\r\n");
     http_send_FS ("</style>\r\n");
 }
 
@@ -400,7 +415,7 @@ http_style (void)
 static void
 http_header (const char * title, const char * refresh, const char * url)
 {
-    http_send_FS ("HTTP/1.0 200 OK\r\n\r\n<!DOCTYPE html>\r\n<html><head><title>");
+    http_send_FS ("HTTP/1.0 200 OK\r\n\r\n<!DOCTYPE html>\r\n<html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>");
 
     http_send (pgm_name);
 
@@ -1018,7 +1033,7 @@ menu_entry (const char * page, const char * entry)
 static void
 begin_box (const char * title)
 {
-    http_send_FS ("<table class=\"bigtable\"><tr><td style=\"padding:10px\" valign=\"top\" bgcolor=\"#000080\">"
+    http_send_FS ("<table class=\"bigtable\"><tr><td class=\"menu\" valign=\"top\">"
                   "<font color=white><H1>");
 
     http_send (pgm_name);
@@ -1049,7 +1064,7 @@ begin_box (const char * title)
     menu_entry ("update", "Update");
     menu_entry ("flash_stm32_local", "Local Update");
 
-    http_send_FS ("</td><td style=\"padding:10px\"  align=\"left\" valign=\"top\">\r\n");      // fm: center?
+    http_send_FS ("</td><td class=\"content\" align=\"left\" valign=\"top\">\r\n");
 
     if (title && *title)
     {
@@ -1380,10 +1395,14 @@ http_main (void)
 
         table_header (datetime_header_cols, DATETIME_HEADER_COLS);
         table_row_inputs (thispage, "datetime", 5, ids, desc, values, maxlen, maxsize);
-        table_trailer ();
 
-        table_header (header_cols, TICKER_HEADER_COLS);
-        table_row_input (thispage, 3, "Ticker", "ticker", "", MAX_TICKER_TEXT_LEN);
+        bgcolor_cnt = 0;                                                        // same row background as the date/time row
+        begin_table_row_form (thispage);                                        // ticker in the same table: both Save buttons are in the same column
+        http_send_FS ("<td colspan=\"5\"><B style=\"color: #14213d\">Ticker</B><BR>");     // heading like the other column headings, above the input; the input fills the table width (see CSS)
+        input_field ("ticker", "", "", MAX_TICKER_TEXT_LEN, 32);
+        end_column ();
+        http_send_FS ("<td style=\"vertical-align: bottom\"><button type=\"submit\" name=\"action\" value=\"saveticker\">Save</button></td>\r\n");
+        end_table_row_form ();
         table_trailer ();
 
         begin_form (thispage);
@@ -1641,17 +1660,39 @@ http_network (void)
     http_send (wifi_ip_address);
     http_send_FS ("</td></tr></table><P>\r\n");
 
+    http_send_FS ("<style>@keyframes wcspin {to {transform: rotate(360deg)}}</style>"                  // scan takes a few seconds: show hourglass in the meantime
+                  "<div id=\"scanwait\"><span style=\"display:inline-block; font-size:24px; animation: wcspin 2s linear infinite\">&#8987;</span>"
+                  "&nbsp;Scanning WLAN networks, please wait ...</div><P>\r\n");
+    http_flush ();
+
+    networks = WiFi.scanNetworks();
+
+    http_send_FS ("<script>document.getElementById('scanwait').style.display='none';</script>\r\n");
+
     table_header (header_cols, NETWORK_HEADER_COLS);
 
     begin_table_row_form (thispage);
     text_column ("WLAN Client");
     http_send_FS ("<td>");
-    networks = WiFi.scanNetworks();
     http_send_FS ("<select id=\"ssidlist\" name=\"ssidlist\">");
 
     for (idx = 0; idx < networks; ++idx)
     {
         String tmp_ssid = WiFi.SSID(idx);
+        int    dup      = (tmp_ssid.length () == 0);                        // hidden network
+
+        for (int j = 0; j < idx && ! dup; j++)                              // same SSID from several access points / repeaters: list it once
+        {
+            if (WiFi.SSID(j) == tmp_ssid)
+            {
+                dup = 1;
+            }
+        }
+
+        if (dup)
+        {
+            continue;
+        }
 
         http_send_FS ("<option value=\"");
         http_send (tmp_ssid);
@@ -5036,6 +5077,260 @@ reset_button (void)
                   "</form>\r\n");
 
 }
+/*-------------------------------------------------------------------------------------------------------------------------------------------
+ * receive ESP8266 firmware (binary multipart/form-data body) and write it directly to the update area of the flash
+ *
+ * The updater of the ESP8266 needs the size of the firmware in advance. It is calculated from the Content-Length of the request minus the
+ * multipart overhead. The filesystem is not used, because it is mostly filled with icons and tables.
+ *
+ * The last block is held back until the end of the file has been seen in the upload (CR LF -- boundary). If the calculated size is wrong, the
+ * update is aborted before it is activated, so a truncated firmware can never be started.
+ *-------------------------------------------------------------------------------------------------------------------------------------------
+ */
+#define ESP8266_MIN_FIRMWARE_SIZE   65536
+#define OTA_BLOCK_SIZE              512
+
+static bool
+ota_read_bytes (uint8_t * buf, size_t n, String & errmsg)
+{
+    unsigned long   last = millis ();
+    size_t          got  = 0;
+
+    while (got < n)
+    {
+        if (! http_client.available ())
+        {
+            if (millis () - last > 10000)
+            {
+                errmsg = "timeout while receiving file";
+                return false;
+            }
+
+            delay (1);
+            continue;
+        }
+
+        int c = http_client.read ();
+
+        if (c >= 0)
+        {
+            buf[got++] = (uint8_t) c;
+            last       = millis ();
+        }
+    }
+
+    return true;
+}
+
+static bool
+update_esp8266_firmware (const String & boundary, size_t file_size, String & errmsg)
+{
+    static uint8_t  buf[OTA_BLOCK_SIZE];                                    // static: the stack of the ESP8266 is small
+    static uint8_t  delim[OTA_BLOCK_SIZE];
+    String          expected = "\r\n" + boundary;                           // end of file: CR LF -- boundary
+    size_t          remaining = file_size;
+    size_t          n = 0;
+
+    if (file_size < ESP8266_MIN_FIRMWARE_SIZE)
+    {
+        errmsg = "file too small for an ESP8266 firmware";
+        return false;
+    }
+
+    if (expected.length () > sizeof (delim))
+    {
+        errmsg = "boundary too long";
+        return false;
+    }
+
+    if (! Update.begin (file_size))
+    {
+        errmsg = "cannot start update: " + Update.getErrorString ();
+        return false;
+    }
+
+    while (remaining > 0)
+    {
+        n = (remaining > OTA_BLOCK_SIZE) ? OTA_BLOCK_SIZE : remaining;
+
+        if (! ota_read_bytes (buf, n, errmsg))
+        {
+            Update.end (false);                                             // not finished: aborts the update
+            return false;
+        }
+
+        remaining -= n;
+
+        if (remaining == 0)                                                 // hold back the last block
+        {
+            break;
+        }
+
+        if (Update.write (buf, n) != n)
+        {
+            errmsg = "write error: " + Update.getErrorString ();
+            Update.end (false);
+            return false;
+        }
+
+        yield ();
+    }
+
+    if (! ota_read_bytes (delim, expected.length (), errmsg))
+    {
+        Update.end (false);
+        return false;
+    }
+
+    if (memcmp (delim, expected.c_str (), expected.length ()) != 0)         // the file is longer or shorter than calculated
+    {
+        errmsg = "size of the uploaded file does not match, update aborted";
+        Update.end (false);
+        return false;
+    }
+
+    if (Update.write (buf, n) != n)
+    {
+        errmsg = "write error: " + Update.getErrorString ();
+        Update.end (false);
+        return false;
+    }
+
+    if (! Update.end ())
+    {
+        errmsg = "invalid firmware: " + Update.getErrorString ();
+        return false;
+    }
+
+    return true;
+}
+
+static void
+update_esp8266_local (void)
+{
+    String      line;
+    String      boundary;
+    String      errmsg;
+    size_t      content_length = 0;
+    size_t      overhead       = 0;
+    bool        ok             = false;
+
+    while (read_line (line))                                                // find the line with content type and boundary string
+    {
+        String lower = line;
+        lower.toLowerCase ();
+
+        if (lower.startsWith ("content-length:"))
+        {
+            content_length = (size_t) line.substring (15).toInt ();
+        }
+        else if (line.startsWith ("Content-Type:"))
+        {
+            int n = line.indexOf ("boundary=");
+
+            if (n > 0)
+            {
+                boundary = "--" + line.substring (n + strlen ("boundary="));
+            }
+            break;
+        }
+    }
+
+    if (boundary == "")
+    {
+        errmsg = "Wrong http header";
+    }
+    else
+    {
+        while (read_line (line) && line != boundary)                        // read until a boundary has been found, Content-Length may be among the lines
+        {
+            String lower = line;
+            lower.toLowerCase ();
+
+            if (lower.startsWith ("content-length:"))
+            {
+                content_length = (size_t) line.substring (15).toInt ();
+            }
+        }
+
+        overhead = boundary.length () + 2;                                  // boundary line (CR LF)
+
+        String filename;
+
+        while (read_line (line) && line != "")                              // read the part header up to the empty line
+        {
+            int n = line.indexOf ("filename=\"");
+
+            if (n >= 0)
+            {
+                filename = line.substring (n + 10);
+                filename.replace ("\"", "");
+                filename.toLowerCase ();
+            }
+
+            overhead += line.length () + 2;
+        }
+
+        overhead += 2;                                                      // empty line (CR LF)
+
+        unsigned long t = millis ();
+
+        while (! http_client.available () && millis () - t < 2000)          // skip LF of the empty line
+        {
+            delay (1);
+        }
+
+        if (http_client.available () && http_client.peek () == 10)
+        {
+            http_client.read ();
+        }
+
+        overhead += 2 + boundary.length () + 2 + 2;                         // end of the body: CR LF boundary -- CR LF
+
+        if (! filename.endsWith (".bin"))
+        {
+            errmsg = "only .bin files are allowed";
+        }
+        else if (content_length <= overhead)
+        {
+            errmsg = "no Content-Length in the request";
+        }
+        else
+        {
+            ok = update_esp8266_firmware (boundary, content_length - overhead, errmsg);
+        }
+    }
+
+    if (ok)
+    {
+        http_header ("Local Update", "20", "/");
+        begin_box ("Local Update");
+        http_send_FS ("<P><B>ESP8266 update successful. Restarting, reconnecting in 20 seconds ...</B><BR>\r\n");
+        end_box ();
+        http_trailer ();
+        http_flush ();
+
+        while (http_client.available ())                                    // firefox claims about connection reset, if we do not read all characters
+        {
+            http_client.read ();
+        }
+
+        http_client.stop ();
+        delay (200);
+        ESP.restart ();
+        return;
+    }
+
+    http_header ("Local Update", NULL, NULL);
+    begin_box ("Local Update");
+    http_send_FS ("<font color=red>ESP8266 update failed: </font>");
+    http_send (errmsg.c_str ());
+    http_send_FS ("<br/>\r\n");
+    end_box ();
+    http_trailer ();
+    http_flush ();
+}
+
 static uint_fast8_t
 flash_stm32_local (bool post = false)
 {
@@ -5161,13 +5456,55 @@ flash_stm32_local (bool post = false)
         http_header("Local Update", NULL, NULL);
         begin_box ("Local Update");
 
+        // every update form is a box with a heading
+#define UPDATE_BOX_BEGIN    "<div style=\"background: #fff; border: 1px solid #d5dbe6; border-radius: 8px; padding: 14px 18px; margin-bottom: 20px; max-width: 560px\">"
+
+        if (flashsize >= 4194304)
+        {
+            http_send_FS (
+                    UPDATE_BOX_BEGIN
+                    "<H3 style=\"color: #14213d; margin-bottom: 10px\">Update ESP8266</H3>"
+                    "Please select the ESP8266 firmware file (ESP-uclock.ino.generic.bin)<br/><br/>"
+                    "<form method='post' action='update_esp8266_local' name='submit2' enctype='multipart/form-data' style=\"display:inline\""
+                    " onsubmit=\"if (window.uploading || ! this.fileField.files.length) { return false; } window.uploading = 1;"
+                    " document.getElementById('upwait2').style.display = 'block';\">"                              // hourglass while the file is uploaded
+                    "<label class='custom-file-upload'><input type='file' name='fileField' accept='.bin'"
+                    " onchange=\"document.getElementById('upname2').textContent = this.files[0].name;\">File...</label>"
+                    "&nbsp;<span id=\"upname2\"></span><br /><br />"
+                    "<input type='submit' class='button' value='Update ESP8266'>"
+                    "</form>"
+                    "<div id=\"upwait2\" style=\"display:none; margin-top:14px\"><span class=\"hourglass\">&#8987;</span>"
+                    "&nbsp;Uploading firmware, please wait. Do not close this page ...</div>"
+                    "</div>"
+                    );
+        }
+        else
+        {
+            http_send_FS (
+                    UPDATE_BOX_BEGIN
+                    "<H3 style=\"color: #14213d; margin-bottom: 10px\">Update ESP8266</H3>"
+                    "<font color=red>Flash size of ESP8266 is too small for Update ESP8266 over OTA</font>"
+                    "</div>"
+                    );
+        }
+
         http_send_FS (
-                "<br/>Please select the STM32 firmware file<br/>"
-                "<form method='post' action='flash_stm32_local' name='submit' enctype='multipart/form-data' style=\"display:inline\">"
-                "<label class='custom-file-upload'><input type='file' name='fileField'>File...</label><br /><br />"
+                UPDATE_BOX_BEGIN
+                "<H3 style=\"color: #14213d; margin-bottom: 10px\">Update STM32</H3>"
+                "Please select the STM32 firmware file<br/><br/>"
+                "<form method='post' action='flash_stm32_local' name='submit' enctype='multipart/form-data' style=\"display:inline\""
+                " onsubmit=\"if (window.uploading || ! this.fileField.files.length) { return false; } window.uploading = 1;"
+                " document.getElementById('upwait').style.display = 'block';\">"                                   // hourglass while the file is uploaded
+                "<label class='custom-file-upload'><input type='file' name='fileField'"
+                " onchange=\"document.getElementById('upname').textContent = this.files[0].name;\">File...</label>"
+                "&nbsp;<span id=\"upname\"></span><br /><br />"
                 "<input type='submit' class='button' name='submit' value='Update STM32'>"
                 "</form>"
+                "<div id=\"upwait\" style=\"display:none; margin-top:14px\"><span class=\"hourglass\">&#8987;</span>"
+                "&nbsp;Uploading firmware, please wait. Do not close this page ...</div>"
+                "</div>"
                 );
+
         reset_button ();
     }
     else
@@ -5308,7 +5645,7 @@ http (const char * path, const char * const_param)
     {
         rtc = http_update ();
     }
-    else if (! strcmp (path, "/flash_stm32_local"))
+    else if (! strcmp (path, "/flash_stm32_local") || ! strcmp (path, "/update_esp8266_local"))
     {
         rtc = flash_stm32_local ();
     }
@@ -5333,6 +5670,10 @@ http_post(const String& sPath)
     if (sPath == "/flash_stm32_local")
     {
         flash_stm32_local (true);
+    }
+    else if (sPath == "/update_esp8266_local")
+    {
+        update_esp8266_local ();
     }
     else if (sPath == "/fs-icon")
     {

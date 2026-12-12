@@ -1,0 +1,36 @@
+# PlatformIO / VS Code
+.pio/
+.vscode/
+
+# build results
+ESP8266/build/
+/bin/
+/obj/
+/wclock24h-F103/bin/
+/wclock24h-F103/obj/
+*.o
+*.elf
+*.map
+
+# source snapshots
+/ch.zip
+/src.zip
+/ESP8266.zip
+
+# backup and IDE state files
+*.bak
+*.depend
+*.elay
+
+# private notes and local preview
+/ESP32/README.md
+/ESP8266/README.md
+/README-preview.html
+
+# upload scripts with server access
+/icons/upload-icons.bat
+
+# MP3 files are contained in mp3/WordClock24-mp3.zip
+/mp3/01/
+/mp3/02-WC12h/
+/mp3/02-WC24h/

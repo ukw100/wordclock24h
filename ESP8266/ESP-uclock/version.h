@@ -12,6 +12,6 @@
 #ifndef VERSION_H
 #define VERSION_H
 
-#define ESP_VERSION                "3.1.2"
+#define ESP_VERSION                "3.1.5"
 
 #endif

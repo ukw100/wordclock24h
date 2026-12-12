@@ -28,7 +28,7 @@
  *    ERROR [string]            - Error
  * 
  * Examples:
- *    cap "fm7320","4711471147114711"
+ *    cap "myssid","4711471147114711"
  *    ap "wordclock","1234567890"
  *    time "129.6.15.28"
  *    weather "123456789012345678901234567890","koeln"

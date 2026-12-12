@@ -13,6 +13,7 @@
 #include "wifi.h"
 #include "base.h"
 #include "http.h"
+#include "eepromdata.h"
 
 static int  wifi_started = 0;
 
@@ -128,7 +129,22 @@ wifi_wps (void)
         {                                                                             // in case of a timeout we have an empty ssid
             if (WiFi.SSID().length() > 0)
             {                                                                         // connection successful
-                wifi_connect (WiFi.SSID().c_str(), WiFi.psk().c_str(), false);        // reconnect now to make ssid & key permanent
+                String wps_ssid = WiFi.SSID ();
+                String wps_key  = WiFi.psk ();
+
+                if (wifi_connect (wps_ssid.c_str(), wps_key.c_str(), false))          // reconnect now
+                {                                                                     // boot uses eeprom_ssid/eeprom_ssidkey: store the WPS credentials there
+                    strncpy (eeprom_ssid,    wps_ssid.c_str(), EEPROM_SSID_LEN);
+                    eeprom_ssid[EEPROM_SSID_LEN] = '\0';
+                    strncpy (eeprom_ssidkey, wps_key.c_str(),  EEPROM_SSID_KEY_LEN);
+                    eeprom_ssidkey[EEPROM_SSID_KEY_LEN] = '\0';
+                    eeprom_save_ssid ();
+                    eeprom_save_ssidkey ();
+
+                    eeprom_flags &= ~EEPROM_FLAG_BOOT_AS_AP;
+                    eeprom_save_flags ();
+                    eeprom_commit ();
+                }
             }
         }
     }
