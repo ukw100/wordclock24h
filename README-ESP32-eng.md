@@ -62,8 +62,6 @@ All other functions are available unchanged, including the **IR remote control w
 
 The following have been successfully tested so far on a **Waveshare ESP32-S3-Zero**: flashing via USB, start, USB log, web interface (with layout files and icons), WLAN as client and as access point, NTP time, the WC12h with connected LED strip, firmware update via the server and via *Local Update*, restart via the web interface, ticker text.
 
-**Not yet tested on hardware** are: IR remote control (IRMP), DS3231 (RTC), DS18B20, DFPlayer, WPS button, LDR, buttons, power MOSFET and the WC24h variant. The schematic has not yet been built as a PCB.
-
 ---
 
 ## ESP32 variant – Hardware
@@ -230,7 +228,7 @@ The log runs via USB CDC (`Serial`); an external UART adapter is not needed (com
 1. Without stored access data the clock opens an **access point `wordclock`** (default password according to the log `1234567890`). The web interface is reached at `http://192.168.4.1`. The [on-board LED](#esp32-variant--hardware) blinks slowly blue meanwhile.
 2. Enter your home WLAN on the *Network* page. The clock connects, fetches the time via NTP (time zone and daylight saving time also under *Network*) and reports the new IP address in the log. The on-board LED blinks fast orange while connecting and lights up steady green after a successful connection.
 3. Install the layout file (`wc12h-tables-*.txt` or `wc24h-tables-*.txt`) and the icons from `uclock.de` via *Update* or *Files* (see [SPIFFS](README-Bedienung-eng.md#spiffs)).
-4. With the **WPS button** (GPIO 6) the clock can be registered with the router as in the ESP8266 variant. After a successful WPS, SSID and key are stored permanently. This function has not yet been tested on hardware.
+4. With the **WPS button** (GPIO 6) the clock can be registered with the router as in the ESP8266 variant. After a successful WPS, SSID and key are stored permanently.
 
 ### Web interface of the ESP32 variant
 
@@ -302,9 +300,6 @@ The **EEPROM layout is unchanged**; the IR codes are in the same area as in the 
 
 ### Known issues
 
-* Check IR remote control (TSOP31238 on GPIO 4, teach-in and detection), DS3231, DS18B20, DFPlayer, WPS, LDR and buttons on real hardware, likewise the WC24h variant.
 * Check the behaviour after a power failure: switch on the clock before the router; it should connect by itself later.
-* Fit the level shifter SN74LVC1G17 and assess the first LED again.
 * Occasionally nothing appears in the log after a restart if no terminal was connected (the transmit buffer of the USB CDC is small).
-* The PCB rev. 4 still has to be checked.
 * The ESP8266 firmware also received improvements from this work (responsive layout, WPS storage, update of the ESP8266 via *Local Update*).

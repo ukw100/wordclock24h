@@ -62,8 +62,6 @@ Alle übrigen Funktionen sind unverändert vorhanden, auch die **IR-Fernbedienun
 
 An einem **Waveshare ESP32-S3-Zero** wurden bisher erfolgreich geprüft: Flashen über USB, Start, USB-Log, Web-Interface (mit Layout-Dateien und Icons), WLAN als Client und als Access-Point, NTP-Zeit, die WC12h mit angeschlossenem LED-Band, Firmware-Update über den Server und über *Local Update*, Neustart über das Web-Interface, Ticker-Text.
 
-Noch **nicht an Hardware geprüft** sind: IR-Fernbedienung (IRMP), DS3231 (RTC), DS18B20, DFPlayer, WPS-Taste, LDR, Taster, Power-MOSFET und die WC24h-Variante. Der Schaltplan wurde noch nicht als Platine aufgebaut.
-
 ---
 
 ## ESP32-Variante – Hardware
@@ -230,7 +228,7 @@ Das Log läuft über USB-CDC (`Serial`), ein externer UART-Adapter wird nicht be
 1. Ohne gespeicherte Zugangsdaten öffnet die Uhr einen **Access-Point `wordclock`** (Standard-Passwort laut Log `1234567890`). Das Web-Interface erreicht man unter `http://192.168.4.1`. Die [Onboard-LED](#esp32-variante--hardware) blinkt dabei langsam blau.
 2. Auf der Seite *Network* das Heim-WLAN eintragen. Die Uhr verbindet sich, holt die Zeit per NTP (Zeitzone und Sommerzeit ebenfalls unter *Network*) und meldet die neue IP-Adresse im Log. Die Onboard-LED blinkt während des Verbindungsaufbaus schnell orange und leuchtet nach erfolgreicher Verbindung dauerhaft grün.
 3. Die Layout-Datei (`wc12h-tables-*.txt` bzw. `wc24h-tables-*.txt`) und die Icons über *Update* bzw. *Files* von `uclock.de` einspielen (siehe [SPIFFS](README-Bedienung.md#spiffs)).
-4. Mit der **WPS-Taste** (GPIO 6) kann die Uhr wie bei der ESP8266-Variante an den Router angemeldet werden. Nach erfolgreichem WPS werden SSID und Schlüssel dauerhaft gespeichert. Diese Funktion ist noch nicht an Hardware geprüft.
+4. Mit der **WPS-Taste** (GPIO 6) kann die Uhr wie bei der ESP8266-Variante an den Router angemeldet werden. Nach erfolgreichem WPS werden SSID und Schlüssel dauerhaft gespeichert.
 
 ### Web-Interface der ESP32-Variante
 
@@ -302,9 +300,6 @@ Das **EEPROM-Layout ist unverändert**, die IR-Codes liegen im gleichen Bereich 
 
 ### Bekannte Punkte
 
-* IR-Fernbedienung (TSOP31238 an GPIO 4, Anlernen und Erkennung), DS3231, DS18B20, DFPlayer, WPS, LDR und Taster an echter Hardware prüfen, ebenso die WC24h-Variante.
 * Verhalten nach Stromausfall prüfen: Uhr vor dem Router einschalten, sie sollte sich später selbst verbinden.
-* Pegelwandler SN74LVC1G17 einbauen und die erste LED erneut beurteilen.
 * Gelegentlich erscheint nach dem Neustart nichts im Log, wenn kein Terminal verbunden war (der Sendepuffer des USB-CDC ist klein).
-* Die Platine Rev. 4 ist noch zu prüfen.
 * Auch die ESP8266-Firmware hat Verbesserungen aus dieser Arbeit erhalten (responsives Layout, WPS-Speicherung, Update des ESP8266 über *Local Update*).
