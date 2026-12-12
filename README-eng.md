@@ -20,12 +20,6 @@
   - [Spacer boards](#spacer-boards)
   - [Front panels](#front-panels)
   - [3D-printed desktop version of the WC12h](#3d-printed-desktop-version-of-the-wc12h)
-- [Group orders](#group-orders)
-  - [Group order LED stripes, spacer boards, shields](#group-order-led-stripes-spacer-boards-shields)
-  - [WC12h group order front panels](#wc12h-group-order-front-panels)
-  - [WC24h group order LED stripes](#wc24h-group-order-led-stripes)
-  - [WC24h group order spacer boards](#wc24h-group-order-spacer-boards)
-  - [WC24h group order front panels](#wc24h-group-order-front-panels)
 
 ---
 
@@ -549,31 +543,3 @@ Because of the small size of the clock, the display matrix of the 3D models is d
 As for Ambilight, there are 2 different covers to choose from, with which you can use e.g. the second hand of the clock or the Ambilight as case lighting. Each cover has a circle for mounting the stripes. The circumference of the circles is calculated for 30 LEDs of a 60 LED per metre strip, or 60 LEDs of a 144 LED per metre strip. Take care not to mix different LED types here (e.g. SK6812 for the matrix and WS2812 for the Ambilight)! I personally have had good experiences with the LEDs from "BTF Lighting" on AliExpress.
 
 Here you get to the [WordClock 12h (desk clock edition) on Thingiverse](http://www.thingiverse.com/thing:2130830)<br>
-
----
-
-## Group orders
-
-### Group order LED stripes, spacer boards, shields
-
-Since requests for group orders regarding LED stripes, spacer boards and shields have ceased completely, no new group orders are offered any more.
-
-### WC12h group order front panels
-
-The patent attorneys and lawyers representing Biegert & Funk Product GmbH & Co KG have sent a cease-and-desist declaration, to be signed at short notice, because of possible infringement of registered designs.
-
-Therefore no more orders are accepted, i.e. no more front panels are offered.
-
-### WC24h group order LED stripes
-
-A group order of the LED stripes for the WC24h is currently not planned, since WS2812 stripes with the standard pitch of 60 LEDs/m are needed here. These are very easy to get on eBay or Amazon.
-
-### WC24h group order spacer boards
-
-No more group orders are offered for the WC24 spacer boards either.
-
-### WC24h group order front panels
-
-The patent attorneys and lawyers representing Biegert & Funk Product GmbH & Co KG have sent a cease-and-desist declaration, to be signed at short notice, because of possible infringement of registered designs.
-
-Therefore no more orders are accepted, i.e. no more front panels are offered.

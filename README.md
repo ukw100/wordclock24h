@@ -20,12 +20,6 @@
   - [Zwischenböden](#zwischenböden)
   - [Frontplatten](#frontplatten)
   - [Tischversion der WC12h aus dem 3D Drucker](#tischversion-der-wc12h-aus-dem-3d-drucker)
-- [Sammelbestellungen](#sammelbestellungen)
-  - [Sammelbestellung LED Stripes, Zwischenböden, Shields](#sammelbestellung-led-stripes-zwischenböden-shields)
-  - [WC12h Sammelbestellung Frontplatten](#wc12h-sammelbestellung-frontplatten)
-  - [WC24h Sammelbestellung LED Stripes](#wc24h-sammelbestellung-led-stripes)
-  - [WC24h Sammelbestellung Zwischenböden](#wc24h-sammelbestellung-zwischenböden)
-  - [WC24h Sammelbestellung Frontplatten](#wc24h-sammelbestellung-frontplatten)
 
 ---
 
@@ -551,31 +545,3 @@ Die Displaymatrix der 3D Modelle ist wegen der kleinen Größe der Uhr für den 
 In Sachen Ambilight gibt es hier 2 verschiedene Deckel zur Auswahl, mit denen ihr z.B. den Sekundenzeiger der Uhr oder das Ambilight als Gehäusebeleuchtung benutzen könnt. Im Deckel ist jeweils ein Kreis für die Anbringung der Streifen vorhanden. Der Umfang der Kreise ist berechnet für den Einsatz von 30 LEDs eines 60 LED pro Meter Streifens, bzw. 60 LEDs eines 144 LED pro Meter Streifens. Achtet darauf hier nicht unterschiedliche LED Typen zu mischen (z.B. SK6812 für die Matrix und WS2812 für das Ambilight)! Ich persönlich habe gute Erfahrungen mit den LEDs von "BTF Lighting" bei Aliexpress gemacht.
 
 Hier geht es zur [WordClock 12h (desk clock edition) bei Thingiverse](http://www.thingiverse.com/thing:2130830)<br>
-
----
-
-## Sammelbestellungen
-
-### Sammelbestellung LED Stripes, Zwischenböden, Shields
-
-Aufgrund der Tatsache das die Anfragen zu Sammelbestellungen bzgl LED Stripes, Zwischenböden und Shields komplett weggefallen ist, werden keine neuen Sammelbestellungen mehr angeboten.
-
-### WC12h Sammelbestellung Frontplatten
-
-Die Patent- und Rechtsanwälte, welche die Biegert & Funk Product GmbH & Co KG vertreten, haben wegen möglicher Verletzung von angemeldeten Geschmacksmustern eine Unterlassungs- und Verpflichtungserklärung übersandt, die kurzfristig zu unterschreiben ist.
-
-Daher werden keine Bestellungen mehr angenommen, d.h. es werden auch keine Frontplatten mehr angeboten.
-
-### WC24h Sammelbestellung LED Stripes
-
-Eine Sammelbestellung der LED-Stripes für die WC24h ist derzeit nicht geplant, da hier WS2812-Stripes mit dem Standard-Rastermaß von 60 LEDs/m benötigt werden. Diese sind sehr einfach bei eBay oder Amazon erhältlich.
-
-### WC24h Sammelbestellung Zwischenböden
-
-Auch für die WC24 Zwischenböden werden keine Sammelbestellungen mehr angeboten.
-
-### WC24h Sammelbestellung Frontplatten
-
-Die Patent- und Rechtsanwälte, welche die Biegert & Funk Product GmbH & Co KG vertreten, haben wegen möglicher Verletzung von angemeldeten Geschmacksmustern eine Unterlassungs- und Verpflichtungserklärung übersandt, die kurzfristig zu unterschreiben ist.
-
-Daher werden keine Bestellungen mehr angenommen, d.h. es werden auch keine Frontplatten mehr angeboten.
