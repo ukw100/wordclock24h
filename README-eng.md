@@ -177,6 +177,13 @@ Hex and bin files if you want to flash directly - without compiling:
 
 **ESP32-S3:** For an update, `ESP32-wc12h.bin` or `ESP32-wc24h.bin` is sufficient (page *Update* or *Local Update*). A new board additionally needs bootloader, partition table and `boot_app0`. All four files are written to these addresses with [esptool](https://github.com/espressif/esptool) (example WC12h, adjust the COM port):
 
+| File | Address |
+|---|---|
+| `ESP32-bootloader.bin` | `0x0000` |
+| `ESP32-partitions.bin` | `0x8000` |
+| `ESP32-boot_app0.bin` | `0x19000` |
+| `ESP32-wc12h.bin` or `ESP32-wc24h.bin` | `0x20000` |
+
 ```text
 esptool --chip esp32s3 --port COM8 write_flash --flash_mode dio --flash_freq 80m --flash_size 4MB 0x0000 ESP32-bootloader.bin 0x8000 ESP32-partitions.bin 0x19000 ESP32-boot_app0.bin 0x20000 ESP32-wc12h.bin
 ```
