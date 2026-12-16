@@ -253,11 +253,29 @@ Folgende Animationen sind verfügbar:
 - Squeeze - Die Wörter werden einmal kurz "gequetscht"
 - Flicker - Die Wörter "flackern", danach erscheint die neue Anzeige
 
+Außerdem gibt es:
+
+- Sparkle - Die Buchstaben verlöschen und erscheinen einzeln in zufälliger Reihenfolge, neue blitzen weiß auf
+- Wipe - Ein heller Balken läuft waagrecht, senkrecht oder diagonal über die Anzeige, dahinter steht die neue Zeit
+- Implode - Die alten Wörter stürzen zur Mitte, die neuen kommen von außen
+- Ripple - Ein Ring breitet sich von der Mitte aus und wechselt dabei die Wörter
+- Morph - Die Leuchtpunkte wandern von den alten zu den neuen Buchstaben
+- Firework - Eine Rakete steigt auf, zerplatzt, und die Funken werden zu den neuen Wörtern
+
 Eine Besonderheit ist die Animation "Random". Hier wird mit Hilfe eines Zufallsgenerators jedes Mal eine andere Animation ausgewählt. Deklariert man eine Animation als Favoriten, dann wird diese von der Zufallsanimation "Random" genutzt. Anderenfalls wird sie von "Random" ignoriert.
 
 Die Geschwindigkeit kann man in 15 Stufen einstellen. Bei Klick auf die Schaltfläche "Default" wird die Geschwindigkeit auf einen sinnvollen Standardwert gesetzt.
 
 Als zusätzliche Farbanimation kann noch "Rainbow" ausgewählt und konfiguriert werden. Dann wechselt das Display fließend die Farben der LEDs.
+
+Dazu kommen diese Farbanimationen. Bei allen bestimmt die eingestellte Farbe und Helligkeit, wie hell die LEDs leuchten:
+
+- WordColors - Jedes Wort hat eine eigene Farbe
+- Gradient - Ein Regenbogenverlauf wandert über die Anzeige
+- Harlequin - Jeder Buchstabe hat eine eigene Farbe
+- Breathing - Die eingestellte Farbe wird langsam heller und dunkler
+
+Bei "WordColors" und "Harlequin" stehen die Farben bei "Deceleration" 0 still, bei höheren Werten wechseln sie.
 
 <img src="images/Wordclock24h-Web-Animations.png" alt="Web-Interface: Einstellungen der Animationen" width="400"><br><em>Web-Interface: Einstellungen der Animationen</em>
 
@@ -272,6 +290,12 @@ Beispiel: Beginnt das Ambilight mit 60 LEDs links unten und ist im Uhrzeigersinn
 Der Ambilight-Modus "Clock2" entspricht dem Modus "Clock". Jedoch wird hier ein zu-/abnehmender Vollkreis dargestellt.
 
 Bei dem Ambilight-Modus "Rainbow" durchlaufen die Ambilight-LEDs langsam (über mehrere Minuten hinweg) alle Farben des Regenbogens. Dieser läuft unabhängig von der Farbanimation "Rainbow" des Displays.
+
+Außerdem gibt es diese Ambilight-Modi. "#LEDs" gibt an, wie viele LEDs dabei verwendet werden:
+
+- Comet - Ein Lichtpunkt mit Schweif läuft um die Uhr
+- Fireplace - Flackerndes Kaminfeuer in Orange und Rot
+- MinuteBar - Der Ring füllt sich im Lauf der Stunde
 
 Ist auf der Display-Webseite eingestellt, dass die Ambilight-Farben nicht synchronisiert werden sollen, dann kann man hier auch unabhängig von dem Display eine eigene Helligkeit und einen anderen RGB-Wert wählen.
 

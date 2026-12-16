@@ -153,6 +153,8 @@ Aktuelle ESP-Version: **3.1.5 vom 02.11.2025**
 
 EmBitz-Projekt für STM32 und Sources für ESP8266: [Sources auf Github](https://github.com/ukw100/wordclock24h)
 
+Was sich in den einzelnen Versionen geändert hat: [Release Notes auf Github](https://github.com/ukw100/wordclock24h/releases)
+
 > **Achtung: Ab Version 2.9.0 müssen im [SPIFFS](README-Bedienung.md#spiffs) die Anzeigetabellen zwingend gespeichert werden, siehe [SPIFFS](README-Bedienung.md#spiffs). Bei einem Update von 2.8.x oder älter ist sicherzustellen, dass das SPIFFS im ESP8266 korrekt formatiert ist! Im Zweifel flasht man erst den ESP8266, formatiert dann das SPIFFS über das Web-Interface und flasht dann erst den STM32.**
 >
 > Läuft allerdings bereits eine Version 2.9.0 oder neuer, dann muss das SPIFFS nicht neu formatiert werden. Ab Version 3.0 wird LittleFS statt SPIFFS verwendet. Beim Wechsel von 2.x auf 3.x muss das SPIFFS (bzw. LittleFS) unter dem Menüpunkt "Files" neu formatiert werden.

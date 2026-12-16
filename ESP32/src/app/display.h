@@ -266,7 +266,10 @@ do                                      \
 #define AMBILIGHT_MODE_CLOCK2                   2                       // show clock seconds (20/30/60 LEDs) - increasing/decreasing ring
 #define AMBILIGHT_MODE_RAINBOW                  3                       // rainbow colors
 #define AMBILIGHT_MODE_DAYLIGHT                 4                       // daylight colors
-#define AMBILIGHT_MODES                         5                       // number of ambilight modes
+#define AMBILIGHT_MODE_COMET                      5                       // comet
+#define AMBILIGHT_MODE_FIRE                       6                       // fireplace
+#define AMBILIGHT_MODE_MINUTES                    7                       // minutebar
+#define AMBILIGHT_MODES                           8                       // number of ambilight modes
 
 #define EEPROM_MAX_AMBILIGHT_MODES              16                      // maximum number of ambilight modes stored in EEPROM
 #define EEPROM_AMBILIGHT_DECELERATION_MASK      0x0F                    // lower 4 bits (0...3) = deceleration
@@ -304,7 +307,13 @@ typedef struct
 #define ANIMATION_MODE_SQUEEZE                  10                      // squeeze letters
 #define ANIMATION_MODE_FLICKER                  11                      // flicker LEDs
 #define ANIMATION_MODE_MATRIX                   12                      // matrix in current display colors
-#define ANIMATION_MODES                         13                      // number of animation modes
+#define ANIMATION_MODE_SPARKLE                    13                      // sparkle
+#define ANIMATION_MODE_WIPE                       14                      // wipe
+#define ANIMATION_MODE_IMPLODE                    15                      // implode
+#define ANIMATION_MODE_RIPPLE                     16                      // ripple
+#define ANIMATION_MODE_MORPH                      17                      // morph
+#define ANIMATION_MODE_FIREWORK                   18                      // firework
+#define ANIMATION_MODES                           19                      // number of animation modes
 
 #define EEPROM_MAX_ANIMATION_MODES              64                      // maximum number of animation modes stored in EEPROM
 #define EEPROM_ANIMATION_DECELERATION_MASK      0x0F                    // lower 4 bits (0...3) = deceleration
@@ -333,7 +342,11 @@ typedef struct
 #define COLOR_ANIMATION_MODE_NONE                   0                   // no color animation
 #define COLOR_ANIMATION_MODE_RAINBOW                1                   // rainbow
 #define COLOR_ANIMATION_MODE_DAYLIGHT               2                   // daylight
-#define COLOR_ANIMATION_MODES                       3                   // number of color animations
+#define COLOR_ANIMATION_MODE_WORDS                3                       // wordcolors
+#define COLOR_ANIMATION_MODE_GRADIENT             4                       // gradient
+#define COLOR_ANIMATION_MODE_HARLEQUIN            5                       // harlequin
+#define COLOR_ANIMATION_MODE_BREATHING            6                       // breathing
+#define COLOR_ANIMATION_MODES                     7                       // number of color animations
 
 #define EEPROM_MAX_COLOR_ANIMATION_MODES            16                  // maximum number of color animation modes stored in EEPROM
 #define EEPROM_COLOR_ANIMATION_DECELERATION_MASK    0x0F                // lower 4 bits (0...3) = deceleration

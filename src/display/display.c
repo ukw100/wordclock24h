@@ -167,6 +167,15 @@ static void     display_animation_drop (void);
 static void     display_animation_squeeze (void);
 static void     display_animation_flicker (void);
 static void     display_animation_matrix (void);
+static void     display_animation_sparkle (void);
+static void     display_animation_wipe (void);
+static void     display_animation_implode (void);
+static void     display_animation_ripple (void);
+static void     display_animation_morph (void);
+static void     display_animation_firework (void);
+static void     display_tint (uint_fast16_t idx, LED_RGB * rgb);
+static void     display_show_new_display (uint_fast8_t mask);
+static uint_fast8_t display_ambilight_is_effect (void);
 
 static DISPLAY_ICON                     display_icon_st;
 
@@ -182,6 +191,9 @@ static union
     uint8_t                             state[DSP_DISPLAY_LEDS];
     uint8_t                             matrix[WC_ROWS][WC_COLUMNS];
 } led;
+
+static uint8_t                          anim_word_id[DSP_DISPLAY_LEDS];       // word number of each LED
+static uint8_t                          anim_word_cnt;
 
 #define MAX_TICKER_LEN  64
 
@@ -997,6 +1009,8 @@ display_reset_led_states (void)
 {
     uint_fast16_t     idx;
 
+    anim_word_cnt = 0;
+
     for (idx = 0; idx < DSP_DISPLAY_LEDS; idx++)
     {
         if (led.state[idx] & TARGET_STATE)
@@ -1018,6 +1032,7 @@ static void
 display_led_on (uint_fast8_t y, uint_fast8_t x)
 {
     led.matrix[y][x] |= TARGET_STATE;
+    anim_word_id[y * WC_COLUMNS + x] = anim_word_cnt;
 }
 
 /*-------------------------------------------------------------------------------------------------------------------------------------------
@@ -1034,6 +1049,8 @@ display_word_on (uint_fast8_t idx, uint_fast8_t pm_mode, uint_fast8_t show_it_is
     uint_fast8_t    is_am_word      = tables.illumination[idx].len & ILLUMINATION_FLAG_AM;
     uint_fast8_t    is_pm_word      = tables.illumination[idx].len & ILLUMINATION_FLAG_PM;
     uint_fast8_t    do_show         = 1;
+
+    anim_word_cnt++;                                            // for color animation "WordColors"
 
     if (! full_or_half_hour && is_it_is_word && ! show_it_is)
     {
@@ -1179,7 +1196,10 @@ display_show_new_display (uint_fast8_t mask)
     {
         if (led.state[idx] & mask)                                              // on
         {
-            display_set_display_led (idx, &rgb, 0);
+            LED_RGB tinted = rgb;
+
+            display_tint (idx, &tinted);
+            display_set_display_led (idx, &tinted, 0);
         }
         else
         {
@@ -1250,7 +1270,10 @@ display_animation_flush (uint_fast8_t flush_ambi)
     {
         if (led.state[idx] & TARGET_STATE)
         {
-            display_set_display_led (idx, &rgb, 0);
+            LED_RGB tinted = rgb;
+
+            display_tint (idx, &tinted);
+            display_set_display_led (idx, &tinted, 0);
             led.state[idx] |= CURRENT_STATE;                        // we are in sync
         }
         else
@@ -1478,15 +1501,24 @@ display_animation_fade (void)
             {
                 if (led.state[idx] == TARGET_STATE)                           // up
                 {
-                    display_set_display_led (idx, &rgb_up, 0);
+                    LED_RGB tinted = rgb_up;
+
+                    display_tint (idx, &tinted);
+                    display_set_display_led (idx, &tinted, 0);
                 }
                 else if (led.state[idx] == CURRENT_STATE)                     // down
                 {
-                    display_set_display_led (idx, &rgb_down, 0);
+                    LED_RGB tinted = rgb_down;
+
+                    display_tint (idx, &tinted);
+                    display_set_display_led (idx, &tinted, 0);
                 }
                 else if (led.state[idx] == (CURRENT_STATE | TARGET_STATE))    // on, but no change
                 {
-                    display_set_display_led (idx, &rgb, 0);
+                    LED_RGB tinted = rgb;
+
+                    display_tint (idx, &tinted);
+                    display_set_display_led (idx, &tinted, 0);
                 }
             }
 
@@ -2816,6 +2848,8 @@ display_animation_flicker (void)
     }
 }
 
+#include "display-anim.inc"
+
 /*-------------------------------------------------------------------------------------------------------------------------------------------
  * random animation
  *-------------------------------------------------------------------------------------------------------------------------------------------
@@ -2986,7 +3020,7 @@ display_calc_dimmed_ambilight_colors (void)
 {
     display_dim_ambilight_dsp_colors (&dimmed_ambilight_colors, &display.ambilight_colors, display.ambilight_brightness, TRUE);
 
-    if (display.ambilight_power_is_on)
+    if (display.ambilight_power_is_on && ! display_ambilight_is_effect ())
     {
         LED_RGB          rgb;
 
@@ -3097,6 +3131,11 @@ display_init_ambilight_mode (void)
         case AMBILIGHT_MODE_DAYLIGHT:
             display_init_ambilight_mode_daylight ();
             break;
+        case AMBILIGHT_MODE_COMET:
+        case AMBILIGHT_MODE_FIRE:
+        case AMBILIGHT_MODE_MINUTES:
+            display_show_ambilight_off (0);
+            break;
     }
 }
 
@@ -3150,6 +3189,7 @@ display_init_color_animation (void)
     {
         case COLOR_ANIMATION_MODE_RAINBOW:  display_init_color_animation_rainbow  (); break;
         case COLOR_ANIMATION_MODE_DAYLIGHT: display_init_color_animation_daylight (); break;
+        default:                            display_calc_dimmed_display_colors ();    break;     // redraw
     }
 }
 
@@ -5041,6 +5081,11 @@ display_icon (void)
 void
 display_animation (void)
 {
+    if (display_ambilight_is_effect ())
+    {
+        display_ambilight_effect_tick ();
+    }
+
     if (*ticker_ptr)
     {
         static uint_fast8_t cnt;
@@ -5234,6 +5279,10 @@ display_animation (void)
                         }
                     }
                 }
+            }
+            else if (display_color_animation_is_local ())
+            {
+                display_color_animation_tick ();
             }
             else if (display.color_animation_mode == COLOR_ANIMATION_MODE_DAYLIGHT)
             {
@@ -6325,6 +6374,77 @@ display_init (void)
     display.animations[ANIMATION_MODE_MATRIX].deceleration                          = ANIMATION_MATRIX_DEFAULT_DEC;
     display.animations[ANIMATION_MODE_MATRIX].default_deceleration                  = ANIMATION_MATRIX_DEFAULT_DEC;
     display.animations[ANIMATION_MODE_MATRIX].flags                                 = ANIMATION_FLAG_CONFIGURABLE | ANIMATION_FLAG_FAVOURITE;
+
+    display.animations[ANIMATION_MODE_SPARKLE].name                                 = "Sparkle";
+    display.animations[ANIMATION_MODE_SPARKLE].func                                 = display_animation_sparkle;
+    display.animations[ANIMATION_MODE_SPARKLE].deceleration                         = 4;
+    display.animations[ANIMATION_MODE_SPARKLE].default_deceleration                 = 4;
+    display.animations[ANIMATION_MODE_SPARKLE].flags                                = ANIMATION_FLAG_CONFIGURABLE | ANIMATION_FLAG_FAVOURITE;
+
+    display.animations[ANIMATION_MODE_WIPE].name                                    = "Wipe";
+    display.animations[ANIMATION_MODE_WIPE].func                                    = display_animation_wipe;
+    display.animations[ANIMATION_MODE_WIPE].deceleration                            = 5;
+    display.animations[ANIMATION_MODE_WIPE].default_deceleration                    = 5;
+    display.animations[ANIMATION_MODE_WIPE].flags                                   = ANIMATION_FLAG_CONFIGURABLE | ANIMATION_FLAG_FAVOURITE;
+
+    display.animations[ANIMATION_MODE_IMPLODE].name                                 = "Implode";
+    display.animations[ANIMATION_MODE_IMPLODE].func                                 = display_animation_implode;
+    display.animations[ANIMATION_MODE_IMPLODE].deceleration                         = 6;
+    display.animations[ANIMATION_MODE_IMPLODE].default_deceleration                 = 6;
+    display.animations[ANIMATION_MODE_IMPLODE].flags                                = ANIMATION_FLAG_CONFIGURABLE | ANIMATION_FLAG_FAVOURITE;
+
+    display.animations[ANIMATION_MODE_RIPPLE].name                                  = "Ripple";
+    display.animations[ANIMATION_MODE_RIPPLE].func                                  = display_animation_ripple;
+    display.animations[ANIMATION_MODE_RIPPLE].deceleration                          = 6;
+    display.animations[ANIMATION_MODE_RIPPLE].default_deceleration                  = 6;
+    display.animations[ANIMATION_MODE_RIPPLE].flags                                 = ANIMATION_FLAG_CONFIGURABLE | ANIMATION_FLAG_FAVOURITE;
+
+    display.animations[ANIMATION_MODE_MORPH].name                                   = "Morph";
+    display.animations[ANIMATION_MODE_MORPH].func                                   = display_animation_morph;
+    display.animations[ANIMATION_MODE_MORPH].deceleration                           = 4;
+    display.animations[ANIMATION_MODE_MORPH].default_deceleration                   = 4;
+    display.animations[ANIMATION_MODE_MORPH].flags                                  = ANIMATION_FLAG_CONFIGURABLE | ANIMATION_FLAG_FAVOURITE;
+
+    display.animations[ANIMATION_MODE_FIREWORK].name                                = "Firework";
+    display.animations[ANIMATION_MODE_FIREWORK].func                                = display_animation_firework;
+    display.animations[ANIMATION_MODE_FIREWORK].deceleration                        = 5;
+    display.animations[ANIMATION_MODE_FIREWORK].default_deceleration                = 5;
+    display.animations[ANIMATION_MODE_FIREWORK].flags                               = ANIMATION_FLAG_CONFIGURABLE | ANIMATION_FLAG_FAVOURITE;
+
+    display.color_animations[COLOR_ANIMATION_MODE_WORDS].name                       = "WordColors";
+    display.color_animations[COLOR_ANIMATION_MODE_WORDS].deceleration               = 0;
+    display.color_animations[COLOR_ANIMATION_MODE_WORDS].default_deceleration       = 0;
+    display.color_animations[COLOR_ANIMATION_MODE_WORDS].flags                      = COLOR_ANIMATION_FLAG_CONFIGURABLE;
+
+    display.color_animations[COLOR_ANIMATION_MODE_GRADIENT].name                    = "Gradient";
+    display.color_animations[COLOR_ANIMATION_MODE_GRADIENT].deceleration            = 4;
+    display.color_animations[COLOR_ANIMATION_MODE_GRADIENT].default_deceleration    = 4;
+    display.color_animations[COLOR_ANIMATION_MODE_GRADIENT].flags                   = COLOR_ANIMATION_FLAG_CONFIGURABLE;
+
+    display.color_animations[COLOR_ANIMATION_MODE_HARLEQUIN].name                   = "Harlequin";
+    display.color_animations[COLOR_ANIMATION_MODE_HARLEQUIN].deceleration           = 0;
+    display.color_animations[COLOR_ANIMATION_MODE_HARLEQUIN].default_deceleration   = 0;
+    display.color_animations[COLOR_ANIMATION_MODE_HARLEQUIN].flags                  = COLOR_ANIMATION_FLAG_CONFIGURABLE;
+
+    display.color_animations[COLOR_ANIMATION_MODE_BREATHING].name                   = "Breathing";
+    display.color_animations[COLOR_ANIMATION_MODE_BREATHING].deceleration           = 2;
+    display.color_animations[COLOR_ANIMATION_MODE_BREATHING].default_deceleration   = 2;
+    display.color_animations[COLOR_ANIMATION_MODE_BREATHING].flags                  = COLOR_ANIMATION_FLAG_CONFIGURABLE;
+
+    display.ambilight_modes[AMBILIGHT_MODE_COMET].name                              = "Comet";
+    display.ambilight_modes[AMBILIGHT_MODE_COMET].deceleration                      = 2;
+    display.ambilight_modes[AMBILIGHT_MODE_COMET].default_deceleration              = 2;
+    display.ambilight_modes[AMBILIGHT_MODE_COMET].flags                             = AMBILIGHT_FLAG_CONFIGURABLE;
+
+    display.ambilight_modes[AMBILIGHT_MODE_FIRE].name                               = "Fireplace";
+    display.ambilight_modes[AMBILIGHT_MODE_FIRE].deceleration                       = 3;
+    display.ambilight_modes[AMBILIGHT_MODE_FIRE].default_deceleration               = 3;
+    display.ambilight_modes[AMBILIGHT_MODE_FIRE].flags                              = AMBILIGHT_FLAG_CONFIGURABLE;
+
+    display.ambilight_modes[AMBILIGHT_MODE_MINUTES].name                            = "MinuteBar";
+    display.ambilight_modes[AMBILIGHT_MODE_MINUTES].deceleration                    = 8;
+    display.ambilight_modes[AMBILIGHT_MODE_MINUTES].default_deceleration            = 8;
+    display.ambilight_modes[AMBILIGHT_MODE_MINUTES].flags                           = AMBILIGHT_FLAG_CONFIGURABLE;
 
     display.color_animations[COLOR_ANIMATION_MODE_NONE].name                        = "None";
     display.color_animations[COLOR_ANIMATION_MODE_NONE].deceleration                = 1;

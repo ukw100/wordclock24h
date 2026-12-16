@@ -253,11 +253,29 @@ The following animations are available:
 - Squeeze - the words are briefly "squeezed" once
 - Flicker - the words "flicker", then the new display appears
 
+In addition there are:
+
+- Sparkle - letters go out and appear one by one in random order, new ones flash white
+- Wipe - a bright bar runs horizontally, vertically or diagonally over the display, leaving the new time behind
+- Implode - the old words rush to the centre, the new ones come in from outside
+- Ripple - a ring spreads from the centre and changes the words
+- Morph - the lit points move from the old to the new letters
+- Firework - a rocket rises, explodes, and the sparks turn into the new words
+
 A special feature is the animation "Random". Here a different animation is chosen each time with the help of a random generator. If you declare an animation as favourite, it is used by the random animation "Random". Otherwise it is ignored by "Random".
 
 The speed can be set in 15 steps. Clicking the "Default" button sets the speed to a sensible default value.
 
 "Rainbow" can additionally be selected and configured as a colour animation. The display then smoothly changes the colours of the LEDs.
+
+There are also these colour animations. In all of them the selected colour and brightness determine how bright the LEDs are:
+
+- WordColors - each word has its own colour
+- Gradient - a rainbow gradient moves across the display
+- Harlequin - each letter has its own colour
+- Breathing - the selected colour slowly gets brighter and darker
+
+With "WordColors" and "Harlequin" the colours stand still at "Deceleration" 0 and change at higher values.
 
 <img src="images/Wordclock24h-Web-Animations.png" alt="Web interface: animation settings" width="400"><br><em>Web interface: animation settings</em>
 
@@ -272,6 +290,12 @@ Example: if the Ambilight with 60 LEDs starts at the bottom left and is mounted 
 The Ambilight mode "Clock2" corresponds to the mode "Clock". However, a waxing/waning full circle is shown here.
 
 In the Ambilight mode "Rainbow" the Ambilight LEDs slowly (over several minutes) run through all colours of the rainbow. This runs independently of the colour animation "Rainbow" of the display.
+
+In addition there are these Ambilight modes. "#LEDs" defines how many LEDs they use:
+
+- Comet - a point of light with a tail runs around the clock
+- Fireplace - flickering fire in orange and red
+- MinuteBar - the ring fills up in the course of the hour
 
 If it is set on the Display web page that the Ambilight colours are not to be synchronised, you can also choose a separate brightness and a different RGB value here, independently of the display.
 
