@@ -1,7 +1,7 @@
 /*-------------------------------------------------------------------------------------------------------------------------------------------
  * tables24h.c - WC24H tables
  *
- * Copyright (c) 2018-2019 Frank Meyer - frank(at)fli4l.de
+ * Copyright (c) 2018-2026 Frank Meyer - frank(at)uclock.de
  *
  * Layout:
  *      ES#IST#VIERTELEINS

@@ -1,7 +1,7 @@
 /*-------------------------------------------------------------------------------------------------------------------------------------------
  * tables12h-ch1.c - tables for swiss (variant 1) WordClock12h
  *
- * Copyright (c) 2018-2019 Frank Meyer - frank(at)fli4l.de
+ * Copyright (c) 2018-2026 Frank Meyer - frank(at)uclock.de
  *
  * Layout:
  *

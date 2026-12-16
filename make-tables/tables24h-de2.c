@@ -1,7 +1,7 @@
 /*-------------------------------------------------------------------------------------------------------------------------------------------
  * tables24h-de2.c - WC24H DE2 tables - 15x15 layout
  *
- * Copyright (c) 2018-2019 Frank Meyer - frank(at)fli4l.de
+ * Copyright (c) 2018-2026 Frank Meyer - frank(at)uclock.de
  *
  * Layout is 15x15. You have to make the following changes in the wordclock source:
  *

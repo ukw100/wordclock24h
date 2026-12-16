@@ -1,7 +1,7 @@
 /*-------------------------------------------------------------------------------------------------------------------------------------------
  * tables24h-pl2.c - WC24H tables (polski 2)
  *
- * Copyright (c) 2019 Frank Meyer - frank(at)fli4l.de
+ * Copyright (c) 2018-2026 Frank Meyer - frank(at)uclock.de
  *
  *   Layout is 20x20. You have to make the following changes in the wordclock source:
  *

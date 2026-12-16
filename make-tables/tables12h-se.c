@@ -1,7 +1,7 @@
 /*-------------------------------------------------------------------------------------------------------------------------------------------
  * tables12h-se.c - swedisch table for WordClock12h
  *
- * Copyright (c) 2018-2019 Frank Meyer - frank(at)fli4l.de
+ * Copyright (c) 2018-2026 Frank Meyer - frank(at)uclock.de
  *
  * Layouts
  *

@@ -1,7 +1,7 @@
 /*-------------------------------------------------------------------------------------------------------------------------------------------
  * tables24h-pl2.h - WC24H tables (polski2)
  *
- * Copyright (c) 2019 Frank Meyer - frank(at)fli4l.de
+ * Copyright (c) 2018-2026  Frank Meyer - frank(at)uclock.de
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by

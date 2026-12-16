@@ -148,8 +148,8 @@ The software is under continuous development. The following items have been impl
 
 The rule is: the first two digits A.B of the STM32 version A.B.C must match those of the ESP8266 firmware, the third digit C may differ.
 
-Current STM32 version: **3.1.5 of 29.03.2026**<br />
-Current ESP version: **3.1.5 of 02.11.2025**
+Current STM32 version: **3.1.7 of 16.12.2026**<br />
+Current ESP version: **3.1.7 of 16.12.2026**
 
 EmBitz project for STM32 and sources for ESP8266: [Sources on Github](https://github.com/ukw100/wordclock24h)
 
@@ -168,8 +168,8 @@ Hex and bin files if you want to flash directly - without compiling:
 | **ESP32-S3 zero Bootloader** (only for new boards) | **[3.1.7](README-ESP32-eng.md#firmware-update-ota)** | 12.12.2026 | [ESP32-bootloader.bin](http://uclock.de/update/ESP32-bootloader.bin) |   |
 | **ESP32-S3 zero partition table** (only for new boards) | **[3.1.7](README-ESP32-eng.md#firmware-update-ota)** | 12.12.2026 | [ESP32-partitions.bin](http://uclock.de/update/ESP32-partitions.bin) |   |
 | **ESP32-S3 zero boot_app0** (only for new boards) | **[3.1.7](README-ESP32-eng.md#firmware-update-ota)** | 12.12.2026 | [ESP32-boot_app0.bin](http://uclock.de/update/ESP32-boot_app0.bin) |   |
-| **WordClock STM32 firmware** all variants | **[3.1.5](README-Anhang-eng.md#stm32-wordclock-software)** | 29.03.2026 | [wordclock-hex.zip](http://uclock.de/update/wordclock-hex.zip) |   |
-| **ESP8266 ESP-12F Firmware** | **[3.1.5](README-Anhang-eng.md#esp8266-firmware)** | 02.11.2025 | [ESP-uclock-4M.bin](http://uclock.de/update/ESP-uclock-4M.bin) |   |
+| **WordClock STM32 firmware** all variants | **[3.1.7](README-Anhang-eng.md#stm32-wordclock-software)** | 16.12.2026 | [wordclock-hex.zip](http://uclock.de/update/wordclock-hex.zip) |   |
+| **ESP8266 ESP-12F Firmware** | **[3.1.7](README-Anhang-eng.md#esp8266-firmware)** | 16.12.2026 | [ESP-uclock-4M.bin](http://uclock.de/update/ESP-uclock-4M.bin) |   |
 | **WordClock Icons** | **2.8.4** | 28.12.2017 | [wordclock-icons.zip](http://uclock.de/update/wordclock-icons.zip) |   |
 | **WordClock Tables** | **3.1.12** | 02.11.2025 | [wordclock-tables.zip](http://uclock.de/update/wordclock-tables.zip) |   |
 | **Source code WordClock table generator** | **3.1.12** | 02.11.2025 | [make-tables](https://github.com/ukw100/wordclock24h/tree/main/make-tables) |   |
